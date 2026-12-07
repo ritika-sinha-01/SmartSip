@@ -224,9 +224,9 @@ The following checks were executed and verified against the implemented codebase
 
 ## Deployment
 
-- **Platform**: Vercel *(deployment pending)*
-- **Live URL**: `[Vercel Deployment URL — Coming Soon](#)`
+**Live Prototype:** https://smart-sip-nine.vercel.app/
 
+**GitHub Repository:** https://github.com/ritika-sinha-01/SmartSip
 ---
 
 ## Future Enhancements
