@@ -6,6 +6,7 @@ import { ALL_FUNDS, INITIAL_ACTIVE_SIPS, POPULAR_FUNDS } from './data/mockDashbo
 import DashboardLayout from './layouts/DashboardLayout';
 import DashboardPage from './pages/DashboardPage';
 import ExploreFundsPage from './pages/ExploreFundsPage';
+import LandingPage from './pages/LandingPage';
 import MySipsPage from './pages/MySipsPage';
 import { formatINR, generateDemoSipReference } from './utils/formatters';
 
@@ -154,16 +155,20 @@ export default function App() {
 
   return (
     <>
-      <DashboardLayout
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onOpenStartSip={handleOpenStartSip}
-        activeSipCount={summary.activeCount}
-      >
-        <Routes>
-          <Route
-            path="/"
-            element={
+      <Routes>
+        <Route
+          path="/"
+          element={<LandingPage onOpenStartSip={handleOpenStartSip} />}
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <DashboardLayout
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onOpenStartSip={handleOpenStartSip}
+              activeSipCount={summary.activeCount}
+            >
               <DashboardPage
                 summary={summary}
                 sips={sips}
@@ -176,20 +181,34 @@ export default function App() {
                 onRetryInstallmentPayment={handleRetryInstallmentPayment}
                 onOpenStartSip={handleOpenStartSip}
               />
-            }
-          />
-          <Route
-            path="/explore"
-            element={
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path="/explore"
+          element={
+            <DashboardLayout
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onOpenStartSip={handleOpenStartSip}
+              activeSipCount={summary.activeCount}
+            >
               <ExploreFundsPage
                 funds={ALL_FUNDS}
                 onOpenStartSip={handleOpenStartSip}
               />
-            }
-          />
-          <Route
-            path="/sips"
-            element={
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path="/sips"
+          element={
+            <DashboardLayout
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onOpenStartSip={handleOpenStartSip}
+              activeSipCount={summary.activeCount}
+            >
               <MySipsPage
                 sips={sips}
                 summary={summary}
@@ -199,11 +218,11 @@ export default function App() {
                 onRetryInstallmentPayment={handleRetryInstallmentPayment}
                 onOpenStartSip={handleOpenStartSip}
               />
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </DashboardLayout>
+            </DashboardLayout>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <StartSipModal
         isOpen={isStartSipOpen}

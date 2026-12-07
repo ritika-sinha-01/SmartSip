@@ -31,3 +31,87 @@ body {
 #root {
   min-height: 100vh;
 }
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes chartDraw {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-hero-enter {
+  animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-enter-delay {
+  animation: heroEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 6s ease-in-out infinite;
+}
+
+.animate-chart-draw {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: chartDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-enter,
+  .animate-hero-enter-delay,
+  .animate-float-subtle {
+    animation: none !important;
+  }
+
+  .animate-chart-draw {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

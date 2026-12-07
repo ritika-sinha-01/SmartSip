@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Compass,
   LayoutDashboard,
@@ -12,13 +12,13 @@ import {
 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/explore', label: 'Explore Funds', icon: Compass, end: false },
   { to: '/sips', label: 'My SIPs', icon: Repeat, end: false },
 ];
 
 const ROUTE_META = {
-  '/': {
+  '/dashboard': {
     title: 'Wealth Dashboard',
     subtitle: 'Track your simulated mutual fund SIPs and discover top demo funds',
   },
@@ -41,7 +41,7 @@ export default function DashboardLayout({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const routeInfo = ROUTE_META[location.pathname] || ROUTE_META['/'];
+  const routeInfo = ROUTE_META[location.pathname] || ROUTE_META['/dashboard'];
 
   const renderNavLinks = (onNavigate) => (
     <nav aria-label="Primary navigation" className="space-y-1">
@@ -80,7 +80,11 @@ export default function DashboardLayout({
     <div className="min-h-screen bg-white text-ink">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-line lg:bg-white">
-        <div className="flex h-16 items-center gap-3 border-b border-line px-6">
+        <Link
+          to="/"
+          title="Back to SmartSIP home"
+          className="flex h-16 items-center gap-3 border-b border-line px-6 transition hover:bg-slate-50/70"
+        >
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-950 text-white shadow-xs">
             <span className="text-sm font-bold tracking-tight text-emerald-400">S</span>
           </div>
@@ -90,7 +94,7 @@ export default function DashboardLayout({
             </div>
             <div className="text-[11px] font-medium text-muted">Invest Smarter</div>
           </div>
-        </div>
+        </Link>
 
         <div className="flex flex-1 flex-col justify-between px-4 py-5">
           <div className="space-y-6">
@@ -141,12 +145,16 @@ export default function DashboardLayout({
           />
           <aside className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-white shadow-xl">
             <div className="flex h-16 items-center justify-between border-b border-line px-5">
-              <div className="flex items-center gap-2.5">
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5"
+              >
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-navy-950 text-white">
                   <span className="text-sm font-bold text-emerald-400">S</span>
                 </div>
                 <span className="text-sm font-bold text-navy-950">SmartSIP</span>
-              </div>
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -196,7 +204,7 @@ export default function DashboardLayout({
             </div>
 
             <div className="flex flex-1 items-center justify-end gap-2.5 sm:flex-initial">
-              {location.pathname === '/' && (
+              {location.pathname === '/dashboard' && (
                 <div className="relative hidden md:block md:w-64">
                   <Search
                     className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
